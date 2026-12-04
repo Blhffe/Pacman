@@ -68,4 +68,4 @@ void game_start(Game *g) {
         g->ghosts[i].pos = g->map.ghost_start[i];
         g->ghosts[i].mode = g->ghost_mode;
     }
-}
+
