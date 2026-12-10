@@ -82,6 +82,7 @@ int player_move(Game *g, char dir) {
             g->map.grid[next_row][next_col] = EMPTY;
 
             g->ghost_mode = MODE_FRIGHTENED;
+            g->fright_timer = 0;
             for (int i = 0; i < g->map.ghost_count; i++) {
                 g->ghosts[i].mode = MODE_FRIGHTENED;
             }

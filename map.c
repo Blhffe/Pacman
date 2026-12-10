@@ -13,6 +13,7 @@ int map_load(Game *g, const char *filename) {
     while (fgets(line, sizeof(line), f)) {
         size_t len = strcspn(line, "\r\n");
         line[len] = '\0';
+        if (len > MAX_COLS) { fclose(f); return -1; }
 
         if (g->map.rows >= MAX_ROWS) { fclose(f); return -1; }
         if ((int)len > g->map.cols)
@@ -67,5 +68,8 @@ void game_start(Game *g) {
     for (int i = 0; i < g->map.ghost_count; i++) {
         g->ghosts[i].pos = g->map.ghost_start[i];
         g->ghosts[i].mode = g->ghost_mode;
+        g->ghosts[i].prev_dir = -1;
     }
-
+    g->fright_timer = 0;
+    g->ghost_tick = 0;
+}

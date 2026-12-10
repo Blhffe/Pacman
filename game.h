@@ -43,6 +43,7 @@ typedef struct {
 typedef struct {
     Cell pos;
     GhostMode mode;
+    int prev_dir;
 } Ghost;
 
 
@@ -58,13 +59,15 @@ typedef struct {
     Ghost ghosts[MAX_GHOSTS];
     int dots_eaten;
     GhostMode ghost_mode;
-    int running;              
+    int running;
+    int fright_timer;
+    int ghost_tick;
 } Game;
 
 int map_load(Game *g, const char *filename);
 
 
-int  player_move(Game *g, char dir);   
+int  player_move(Game *g, char dir);
 
 
 void ghosts_move(Game *g);

@@ -42,9 +42,6 @@ static void update_modes(Game *g) {
     if (g->fright_timer > 0) {
         g->fright_timer--;
         if (g->fright_timer > 0) {
-            for (int i = 0; i < g->map.ghost_count; i++) {
-                g->ghosts[i].mode = MODE_FRIGHTENED;
-            }
             return;
         }
     }
