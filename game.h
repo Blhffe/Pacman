@@ -39,16 +39,16 @@ typedef struct {
     int score;
 } Player;
 
+
 typedef struct {
     Cell pos;
     GhostMode mode;
-    int prev_dir;             
 } Ghost;
 
 
 typedef struct {
     FILE *replay;
-    int frame;               
+    int frame;                
 } Renderer;
 
 
@@ -56,16 +56,13 @@ typedef struct {
     Map map;
     Player player;
     Ghost ghosts[MAX_GHOSTS];
-    Renderer renderer;        
     int dots_eaten;
     GhostMode ghost_mode;
-    int ghost_tick;         
-    int fright_timer;         
     int running;              
 } Game;
 
-int  map_load(Game *g, const char *filename);
-void game_start(Game *g);    
+int map_load(Game *g, const char *filename);
+
 
 int  player_move(Game *g, char dir);   
 
@@ -76,5 +73,7 @@ void ghosts_move(Game *g);
 void render_init(Game *g, const char *replay_file);
 void render_frame(Game *g);
 void render_close(Game *g);
+
+void game_start(Game *g);
 
 #endif
